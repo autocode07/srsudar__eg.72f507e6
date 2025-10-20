@@ -486,8 +486,6 @@ def parse_substitution_from_list(list_rep):
     is_multiline = False
     if (len(list_rep) > 2):
         is_multiline = list_rep[2]
-        if type(is_multiline) is not bool:
-            raise SyntaxError('is_multiline must be a boolean')
 
     result = substitute.Substitution(pattern, replacement, is_multiline)
     return result
