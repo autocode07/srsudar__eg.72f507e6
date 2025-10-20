@@ -463,10 +463,11 @@ def _get_color_from_config(config, option):
     to parse the value as a raw string literal, allowing escape sequences in
     the egrc.
     """
-    if not config.has_option(COLOR_SECTION, option):
-        return None
+    if config.has_option(COLOR_SECTION, option):
+        raw_value = config.get(COLOR_SECTION, option)
+        return ast.literal_eval(raw_value)
     else:
-        return ast.literal_eval(config.get(COLOR_SECTION, option))
+        return None
 
 
 def parse_substitution_from_list(list_rep):
