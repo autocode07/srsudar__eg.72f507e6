@@ -622,8 +622,18 @@ def _parse_bool_from_raw_egrc_value(raw_value):
     """
     Parse the value from an egrc into a boolean.
     """
-    truthy_values = ['True', 'true']
-    return raw_value in truthy_values
+    if isinstance(raw_value, bool):
+        return raw_value
+    
+    if isinstance(raw_value, str):
+        lower_value = raw_value.lower().strip()
+        if lower_value in ('true', 'yes', '1', 'on'):
+            return True
+        elif lower_value in ('false', 'no', '0', 'off'):
+            return False
+    
+    # For any other case, convert to string and check if it's truthy
+    return bool(str(raw_value).strip()) if raw_value is not None else False
 
 
 def get_default_subs():
