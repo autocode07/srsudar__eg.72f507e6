@@ -401,10 +401,6 @@ def get_priority(first, second, third):
     """
     if first is not None:
         return first
-    elif second is not None:
-        return second
-    else:
-        return third
 
 
 def _inform_if_path_does_not_exist(path):
