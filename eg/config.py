@@ -532,18 +532,16 @@ def get_empty_config():
     """
     Return an empty Config object with no options set.
     """
-    empty_color_config = get_empty_color_config()
-    result = Config(
+    return Config(
         examples_dir=None,
         custom_dir=None,
-        color_config=empty_color_config,
         use_color=None,
+        color_config=get_empty_color_config(),
         pager_cmd=None,
-        editor_cmd=None,
         squeeze=None,
-        subs=None
+        subs=get_default_subs(),
+        editor_cmd=None,
     )
-    return result
 
 
 def get_empty_color_config():
