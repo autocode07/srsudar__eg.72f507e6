@@ -313,10 +313,6 @@ def get_config_tuple_from_egrc(egrc_path):
     If not present in the .egrc, properties of the Config are returned as None.
     """
     with open(egrc_path, 'r') as egrc:
-        try:
-            config = ConfigParser.RawConfigParser()
-        except AttributeError:
-            config = ConfigParser()
         config.readfp(egrc)
 
         # default to None
